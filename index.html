@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirana Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2> Restaurant Billing</h2>
+  <span>Vamshi Dhaba</span>
+</header>
+
+<nav>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button onclick="showPage('billing')">New Bill</button>
+  <button onclick="showPage('products')">Products</button>
+  <button onclick="showPage('reports')">Reports</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page">
+  <h2>Dashboard</h2>
+  <div class="stats">
+    <div class="stat">
+      <h3>Total Sales</h3>
+      <p id="totalSales">₹0</p>
+    </div>
+    <div class="stat">
+      <h3>Total Bills</h3>
+      <p id="totalBills">0</p>
+    </div>
+    <div class="stat">
+      <h3>Products</h3>
+      <p id="totalProducts">0</p>
+    </div>
+  </div>
+</section>
+
+<section id="billing" class="page hidden">
+  <h2>New Customer Bill</h2>
+
+  <label>Customer Name</label>
+  <input id="customer" placeholder="Enter customer name">
+
+  <label>Phone Number</label>
+  <input id="phone" type="tel" placeholder="Phone number">
+
+  <label>Billing Type</label>
+  <select id="gstType" onchange="renderCart()">
+    <option value="non-gst">Non-GST</option>
+    <option value="gst">GST</option>
+  </select>
+
+  <label>Select Product</label>
+  <select id="productSelect"></select>
+
+  <label>Quantity</label>
+  <input id="quantity" type="number" min="1" value="1">
+
+  <button onclick="addToCart()">Add Product</button>
+
+  <h3>Bill Items</h3>
+  <div id="cartItems"></div>
+
+  <label>Discount (₹)</label>
+  <input id="discount" type="number" min="0" value="0"
+    oninput="renderCart()">
+
+  <div id="billTotal"></div>
+
+  <button class="success" onclick="completeBill()">
+    Complete Bill & Print
+  </button>
+</section>
+
+<section id="products" class="page hidden">
+  <h2>Product Management</h2>
+
+  <input id="pname" placeholder="Product name">
+  <input id="pprice" type="number" min="0" placeholder="Selling price">
+  <input id="pstock" type="number" min="0" placeholder="Stock quantity">
+
+  <select id="ptax">
+    <option value="0">GST 0%</option>
+    <option value="5">GST 5%</option>
+    <option value="12">GST 12%</option>
+    <option value="18">GST 18%</option>
+    <option value="28">GST 28%</option>
+  </select>
+
+  <button onclick="addProduct()">Save Product</button>
+
+  <h3>Available Products</h3>
+  <div id="productList"></div>
+</section>
+
+<section id="reports" class="page hidden">
+  <h2>Sales Reports</h2>
+  <div id="reportList"></div>
+</section>
+
+</main>
+
+<div id="printArea"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
